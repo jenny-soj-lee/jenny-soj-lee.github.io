@@ -30,6 +30,18 @@ export const experience = [
     ],
     skills: ['Cadence Genus', 'Cadence Innovus', 'Tcl'],
   },
+  {
+    logo: '/logos/cornell.png',
+    role: 'Undergraduate Teaching Assistant',
+    org: 'Cornell University',
+    dates: 'Aug 2024 - Present',
+    bullets: [
+      'Fall 2024 - ECE 2100: Introduction to Circuits',
+      'Fall 2025, Fall 2026 - ECE 4800/ECE 5280: Optimal System Design and Analysis',
+      'Fall 2026 - ECE 4750/ECE 5740/CS 4420: Computer Architecture'
+    ],
+    skills: ['Oscilloscopes', 'Signal Generators', 'Circuit Design', 'Verilog', 'Python'],
+  },
 ]
 
 export const projects = [
