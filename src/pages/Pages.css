@@ -37,9 +37,12 @@
   white-space: nowrap;
 }
 
+/* The page is wide so its heading lines up with the other pages', but prose
+   still wants a readable measure rather than the full column. */
 .entry__bullets {
   margin: var(--space-2) 0 0;
   padding-left: 1.1rem;
+  max-width: var(--measure);
   color: var(--ink-muted);
 }
 
@@ -47,10 +50,69 @@
   margin-bottom: var(--space-1);
 }
 
+/* an entry that opens its write-up */
+.entry--open {
+  cursor: pointer;
+  margin-left: calc(var(--space-4) * -1);
+  padding: var(--space-4) 0 var(--space-4) var(--space-4);
+  border-left: 2px solid transparent;
+  transition: border-color 160ms ease;
+}
+
+.entry--open:hover,
+.entry--open:focus-within {
+  border-left-color: var(--accent);
+}
+
+.entry--open + .entry--open {
+  margin-top: var(--space-3);
+}
+
+/* "read more about my experience!" — the keyboard-reachable opener */
+.read-more {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.entry--open:hover .read-more,
+.read-more:hover,
+.read-more:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry--open,
+  .read-more { transition: none; }
+}
+
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-4);
+}
+
+/* three across is the layout; below that the columns would be too narrow
+   for the carousel and the title to sit side by side. */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .card {
@@ -63,19 +125,63 @@
   border-color: var(--ink);
 }
 
+/* a card that opens its write-up */
+.card--open {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card--open:hover {
+  border-color: var(--accent);
+}
+
+.card--open:focus-within {
+  border-color: var(--accent);
+}
+
 .card__title {
   font-size: 1.0625rem;
   font-weight: 500;
   margin: 0 0 var(--space-2);
 }
 
-.card__title a {
+/* The title doubles as the keyboard-reachable link to the write-up.
+   No underline: the whole card already lights up on hover. */
+.card__open-link {
+  color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid var(--line);
 }
 
-.card__title a:hover {
-  border-bottom-color: var(--ink);
+.card__open-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.card__cue {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.card--open:hover .card__cue,
+.card--open:focus-within .card__cue {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__cue { transition: none; }
+  .card--open:hover .card__cue { transform: none; }
 }
 
 .card__blurb {

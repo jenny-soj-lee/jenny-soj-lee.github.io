@@ -1,0 +1,177 @@
+.detail {
+  max-width: var(--measure);
+}
+
+/* ---- back button ---- */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 14px 8px 12px;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.back-button span[aria-hidden] {
+  font-size: 1rem;
+  transition: transform 160ms ease;
+}
+
+.back-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.back-button:hover span[aria-hidden] {
+  transform: translateX(-2px);
+}
+
+.back-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@supports (corner-shape: squircle) {
+  .back-button {
+    corner-shape: squircle;
+    border-radius: 14px;
+  }
+}
+
+/* ---- header ---- */
+.detail__media {
+  margin: var(--space-5) 0 var(--space-4);
+  background: var(--surface);
+}
+
+.detail__media .carousel {
+  width: 100%;
+  margin: 0;
+}
+
+.detail__logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  object-position: left center;
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.detail__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.detail__media + .detail__head,
+.detail__logo + .detail__head {
+  margin-top: 0;
+}
+
+.detail__title {
+  font-size: 1.75rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--accent);
+  line-height: 1.25;
+}
+
+.detail__meta {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.detail__subtitle {
+  margin: 0 0 var(--space-3);
+  font-size: 1.0625rem;
+}
+
+.detail__chips {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+
+.detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* Opens the PDF in a new tab — deliberately a button, not an inline preview. */
+.report-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px 16px;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--bg);
+  text-decoration: none;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.report-button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.report-button:active {
+  transform: none;
+}
+
+.report-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@supports (corner-shape: squircle) {
+  .report-button {
+    corner-shape: squircle;
+    border-radius: 14px;
+  }
+}
+
+.detail__link {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail__link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ---- foot ---- */
+.detail__foot {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-button,
+  .back-button span[aria-hidden],
+  .report-button { transition: none; }
+  .back-button:hover span[aria-hidden] { transform: none; }
+  .report-button:hover { transform: none; }
+}

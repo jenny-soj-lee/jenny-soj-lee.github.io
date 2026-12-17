@@ -22,8 +22,8 @@ export default function Interests() {
                 textColor="#111111"
                 borderRadius={0.04}
                 shadow={0.18}
-                font="500 22px Inter"
-                fontUrl="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+                font="400 22px Lato"
+                fontUrl="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
               />
             </div>
           )}

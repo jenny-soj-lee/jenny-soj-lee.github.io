@@ -1,0 +1,120 @@
+/* Shared by the experience modal and the project detail pages: the long-form
+   article body, and the GitHub button in both its labelled and icon forms. */
+
+/* ---- the article body ---- */
+.article {
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.article p {
+  margin: 0 0 var(--space-3);
+  line-height: 1.75;
+}
+
+.article__heading {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.article__list {
+  margin: 0 0 var(--space-3);
+  padding-left: 1.1rem;
+  color: var(--ink-muted);
+}
+
+.article__list li {
+  margin-bottom: var(--space-1);
+}
+
+.article__quote {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--accent);
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+}
+
+/* ---- embedded video ---- */
+.article__video {
+  margin: var(--space-4) 0;
+}
+
+/* the wrapper holds the 16:9 box; the iframe fills it */
+.article__video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.article__video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@supports (corner-shape: squircle) {
+  .article__video-frame {
+    corner-shape: squircle;
+    border-radius: 18px;
+  }
+}
+
+.article__video-caption {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ---- GitHub button (card + modal) ---- */
+.repo-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.repo-button:hover {
+  border-color: var(--ink);
+  background: var(--bg);
+  transform: translateY(-1px);
+}
+
+.repo-button:active {
+  transform: none;
+}
+
+@supports (corner-shape: squircle) {
+  .repo-button {
+    corner-shape: squircle;
+    border-radius: 14px;
+  }
+}
+
+/* icon-only variant of the GitHub button, for cards */
+.repo-button--icon {
+  padding: 7px;
+  color: var(--ink-muted);
+}
+
+.repo-button--icon:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-button:hover { transform: none; }
+}

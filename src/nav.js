@@ -1,11 +1,11 @@
 // add/rename/reorder nav stuff here
 // then add matching <Route> in App.jsx
 export const NAV_ITEMS = [
-  { label: 'about', path: '/', color: '#d88180' },
-  { label: 'experience', path: '/experience', color: '#eec837' },
-  { label: 'projects', path: '/projects', color: '#a7c957' },
-  { label: 'interests', path: '/interests', color: '#669bbc' },
-  { label: 'resume', path: '/resume', color: '#7251b5' },
+  { label: 'about', path: '/', color: '#c76c6a' },
+  { label: 'projects', path: '/projects', color: '#eac327' },
+  { label: 'experience', path: '/experience', color: '#9abd48' },
+  { label: 'interests', path: '/interests', color: '#588eaf' },
+  { label: 'resume', path: '/resume', color: '#684e9e' },
 ]
 
 // accent for curr page

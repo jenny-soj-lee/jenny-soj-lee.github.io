@@ -4,6 +4,7 @@ import NavBar from './components/NavBar.jsx'
 import About from './pages/About.jsx'
 import Experience from './pages/Experience.jsx'
 import Projects from './pages/Projects.jsx'
+import ProjectDetail from './pages/Detail.jsx'
 import Interests from './pages/Interests.jsx'
 import Resume from './pages/Resume.jsx'
 
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/" element={<About />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/interests" element={<Interests />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<Navigate to="/" replace />} />

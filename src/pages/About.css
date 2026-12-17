@@ -9,25 +9,26 @@
   padding: var(--space-7) 0;
 }
 
+/* TechText draws into a canvas that fills its container, so unlike ordinary
+   text this heading needs a height of its own — it has no content to grow on.
+   The colour here is what the canvas reads for `currentColor`. */
 .hero__title {
   margin: 0;
-  max-width: 100%;
-}
-
-.hero__title .split-flap-text {
-  font-family: var(--font);
-  font-weight: 500;
-  letter-spacing: 0;
+  width: 100%;
+  height: clamp(150px, 24vw, 280px);
   color: var(--accent);
-  max-width: 100%;
-  flex-wrap: nowrap;
+  /* The canvas centres the lettering, so it reserves empty space below the
+     glyphs on top of the hero's gap. Pull the blurb back up a little. */
+  margin-bottom: -24px;
 }
 
 .hero__blurb {
-  font-size: var(--text-lead);
-  color: var(--ink-muted);
+  /* one line, always: full size when there's room, scaled to the viewport
+     when there isn't, instead of wrapping. */
+  white-space: nowrap;
+  font-size: min(var(--text-lead), 3.2vw);
+  color: var(--ink);
   margin: 0;
-  max-width: 34ch;
 }
 
 .hero__links {
@@ -43,13 +44,14 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-lead);
-  color: var(--ink-muted);
+  color: var(--ink);
   text-decoration: none;
   transition: color 160ms ease;
 }
 
+/* the links start black now, so hover shifts to the accent instead */
 .hero__link:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .hero__icon {

@@ -6,13 +6,16 @@
   --line: #e2e2e2;
   --surface: #f5f0e6;
 
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  /* Playfair for headings, Lato for anything you actually read at length. */
+  --font: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
-  --text-nav: 1.125rem;
+  --text-nav: 1.5625rem;
   --text-body: 1rem;
   --text-lead: 1.5rem;
   --text-display: clamp(2.75rem, 8vw, 4.5rem);
-  --text-h2: 1.5rem;
+  /* the "projects" / "experience" / "interests" page headings */
+  --text-page-title: clamp(2.25rem, 5vw, 3.25rem);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -43,7 +46,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -74,11 +77,26 @@ a {
   max-width: var(--measure-wide);
 }
 
+/* Everything set in Playfair, in one place so the pairing stays deliberate.
+   The hero flap is the exception — it needs a monospace face for its tiles. */
+.nav__link,
+.page__title,
+.card__title,
+.detail__title,
+.modal__title,
+.entry__role,
+.article__heading {
+  font-family: var(--font);
+}
+
 .page__title {
-  font-size: var(--text-h2);
+  font-size: var(--text-page-title);
   font-weight: 500;
+  /* Playfair opens up at display size; the default tracking looks loose. */
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   color: var(--accent);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-6);
 }
 
 .section+.section {

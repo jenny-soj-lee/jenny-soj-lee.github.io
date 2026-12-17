@@ -1,3 +1,7 @@
+// The long-form write-ups live in src/articles/ as plain Markdown files —
+// see the notes at the top of src/articles.js for the format.
+import { article } from './articles.js'
+
 export const profile = {
   // the flip charset in About.jsx is lowercase a-z
   headline: 'hi my name is jenny',
@@ -6,11 +10,13 @@ export const profile = {
   email: 'jenny.soj.lee@gmail.com',
 }
 
+// An entry with an `article` becomes clickable and grows a
+// "read more about my experience!" button that opens the write-up.
 export const experience = [
   {
     logo: '/logos/amd.png',
     role: 'Logic Design Engineer Co-op',
-    org: 'AMD',
+    org: 'Advanced Micro Devices',
     dates: 'Jan 2026 – Aug 2026',
     bullets: [
       'Debugged next-generation low-power DDR PHY RTL datapath modules',
@@ -18,6 +24,7 @@ export const experience = [
       'Built AI-powered module testbench generation and regression error parsing tools in Python',
     ],
     skills: ['SystemVerilog', 'Synopsys Verdi', 'Siemens Questa RDC', 'Python', 'Tcl', 'Perl'],
+    article: article('amd-logic-design-coop'),
   },
   {
     logo: '/logos/cadence.png',
@@ -29,6 +36,7 @@ export const experience = [
       'Cut routing congestion hotspots, closed timing, and optimized for power, performance, and area for both ASIC designs'
     ],
     skills: ['Cadence Genus', 'Cadence Innovus', 'Tcl'],
+    article: article('cadence-asic-intern'),
   },
   {
     logo: '/logos/cornell.png',
@@ -41,19 +49,28 @@ export const experience = [
       'Fall 2026 - ECE 4750/ECE 5740/CS 4420: Computer Architecture'
     ],
     skills: ['Oscilloscopes', 'Signal Generators', 'Circuit Design', 'Verilog', 'Python'],
+    article: article('cornell-ta'),
   },
 ]
 
+// Each project card opens a full write-up. Optional fields:
+//   repo    - GitHub URL; renders a clickable GitHub logo button on the card + page
+//   report  - path to a PDF in public/; renders a "read the report!" button
+//   href    - any other link (demo, write-up, course page); shown as a text link
+//   article - the write-up, as article('name-of-file-in-src-articles')
+//             Leave it out and the card still opens, just with the blurb only.
 export const projects = [
   {
     media: [
       { src: '/media/miami.png', alt: 'Energy-efficient path found for Miami, FL' },
-      { src: '/media/buckhannon.png', alt: 'Energy-efficient path found for Buckhannon, VA' },
+      { src: '/media/buckhannon.png', alt: 'Energy-efficient path found for Buckhannon, WV' },
     ],
     name: 'Energy-Efficient Route-Planning Program',
     blurb: 'Linear programming application for energy-efficient route-planning for autonomous EVs',
     tags: ['CVXPY', 'OpenStreetMap API', 'Open-Meteo Elevation API', 'Python'],
-    href: 'https://github.com/jenny-soj-lee/ece4800-final-project',
+    repo: 'https://github.com/jenny-soj-lee/ece4800-final-project',
+    report: '/reports/ece4800-energy-efficient-routing.pdf',
+    article: article('energy-efficient-route-planning'),
   },
   {
     media: [
@@ -63,7 +80,17 @@ export const projects = [
     name: 'Auxiliary & Safety System PCB',
     blurb: 'Built for 2026 Cornell Electric Vehicles entry car in Shell Eco Marathon',
     tags: ['Altium Designer', 'PCB Design', 'LTSpice'],
-    href: null,
+    article: article('aux-safety-pcb'),
+  },
+  {
+    media: [
+      { src: '/media/fish.png', alt: 'Fish' },
+    ],
+    name: 'No FRDM for the Fish',
+    blurb: 'Built using NXP FRDM KL28Z MCU board',
+    tags: ['MCUXpresso', 'C', 'Python', 'Tkinter GUI'],
+    repo: 'https://github.com/jenny-soj-lee/no-frdm-for-fish',
+    article: article('no-frdm-for-the-fish'),
   },
 ]
 

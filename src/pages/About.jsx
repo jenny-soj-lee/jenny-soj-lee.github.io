@@ -1,26 +1,29 @@
 import { profile } from '../content.js'
-import SplitFlapText from '../components/SplitFlapText.jsx'
+import TechText from '../components/TechText.jsx'
 import './About.css'
 
 export default function About() {
   return (
     <section className="hero">
       <h1 className="hero__title">
-        <SplitFlapText
+        <TechText
           text={profile.headline}
-          padTo={profile.headline.length}
+          fontFamily="'Playfair Display', Georgia, serif"
+          fontWeight={500}
+          fontSize={110}
+          letterSpacing={-0.02}
           align="center"
-          tileStyle="minimal"
-          textColor="currentColor"
-          charset="abcdefghijklmnopqrstuvwxyz"
-          order="left"
-          flipDuration={0.1}
-          stagger={0.055}
-          flipsPerChar={6}
-          depth={0.35}
-          gap="0.06em"
-          fontSize="clamp(1.05rem, 4.4vw, 3rem)"
-          intro
+          reveal="letter"
+          lineStyle="solid"
+          strokeWidth={1}
+          dashLength={4}
+          dashGap={2}
+          specks={6}
+          intro="metrics"
+          introDuration={2.6}
+          bounce={0.7}
+          clickKick
+          guides
         />
       </h1>
       <p className="hero__blurb">{profile.blurb}</p>
