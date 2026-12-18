@@ -52,8 +52,10 @@ I planned the bring-up so that each stage verifies the one beneath it, instead o
 - Verify functionality with the wiper servo
 - Celebrate
 
-As of the December 2025 revision, the buck converter circuitry has been verified in hardware, so the simulations held. The rest of the bring-up is still ahead of me.
+As of the December 2025 revision, the buck converter circuitry has been verified in hardware, so the simulations held.
+
+I left for my co-op in January 2026, after the design was finished but before the rest of the bring-up was done, so another member of the team carried it out from here. Writing the plan as an ordered sequence mattered more because of that than it would have if I had been running it myself. Someone who did not make these component choices has to be able to work through the stages, and know at each one which rail or which part is being proven, without having to reconstruct my reasoning first.
 
 ## Where it stands
 
-This is the project I have learned the most hardware on. The power stage works and the rest is still to be proven. I am hoping it comes up clean, and whatever breaks will tell me what the next revision needs.
+This is the project I have learned the most hardware on. The design is mine through the December 2025 revision and the power stage is verified. Handing off a board I had not seen come up in full was its own exercise, and it is the part of the project I would do differently, mostly by writing down more of why each part was chosen rather than only what was chosen.
