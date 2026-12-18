@@ -2,13 +2,13 @@ For my ECE 4800 final project, I built a route planner that optimizes for energy
 
 ## Why distance is the wrong objective
 
-Most routing software answers one question, which is what the shortest way there is. For an electric vehicle that is the wrong question. A short route over a ridge can cost more energy than a longer route around it, and a downhill stretch can return energy through regenerative braking. The useful objective is energy, not length.
+Most routing software minimizes distance or time. For an electric vehicle, neither is what actually matters. A short route over a ridge can cost more energy than a longer route around it, and a downhill stretch can return energy through regenerative braking. The objective should be energy.
 
 ## Finding out what drives energy use
 
 I started with the Electric Vehicle Trip Energy Consumption Dataset to decide which variables were worth modeling. Distance correlated with energy consumption at 0.92 and speed at 0.02, so I dropped speed from the model entirely. The dataset also gave me a baseline consumption rate of 0.38182 kWh per mile.
 
-The flat correlation on everything except distance was itself informative. I checked the latitude and longitude and found that the trips were all recorded in Shanghai, which is very flat. The dataset had not shown me that terrain does not matter. It had shown me that terrain was never varied. That sent me to Liu et al. (2017) on road gradient, and made elevation the variable worth adding.
+A correlation of 0.02 on speed was low enough to be worth checking. I looked at the latitude and longitude and found that the trips were all recorded in Shanghai, which is very flat. The dataset did not show that terrain does not matter. It showed that terrain was never varied. I used Liu et al. (2017) on road gradient instead, and added elevation to the model.
 
 ## Building the model
 
@@ -22,9 +22,9 @@ Routing is formulated as a linear program. A binary variable per edge says wheth
 
 ## Testing against flat and steep terrain
 
-I chose the two test cities deliberately. Miami is in the flattest state in the country, so it verifies the solver without elevation confusing the result. Harpers Ferry, West Virginia is the opposite, and is where a difference should appear if there is one.
+I chose the two test cities deliberately. Miami is in the flattest state in the country, so it verifies the solver without elevation affecting the result. Harpers Ferry, West Virginia is steep, so it is where a difference should appear if there is one.
 
-In Miami, my LP and a Dijkstra baseline returned exactly the same route, which is the correct result. With no grade to speak of, the energy-optimal path is the shortest path. In Harpers Ferry the two found similar paths but disagreed about what they cost, with the LP reporting 0.339 kWh against Dijkstra's 0.270 kWh. Dijkstra is not wrong about distance. It has no way to see that climbing costs more. Against Google Maps, the distances were off by about 0.2 miles in Miami and by nothing measurable in Harpers Ferry.
+In Miami, my LP and a Dijkstra baseline returned exactly the same route, which is the correct result, since with no grade the energy-optimal path is the shortest path. In Harpers Ferry the two found similar paths but disagreed on cost, with the LP reporting 0.339 kWh against Dijkstra's 0.270 kWh. Dijkstra is not wrong about distance, it just has no way to account for the cost of climbing. Against Google Maps, the distances were off by about 0.2 miles in Miami and by nothing measurable in Harpers Ferry.
 
 The accuracy cost runtime:
 
@@ -39,4 +39,4 @@ The clearest limitation is scale. The LP grows with the network, so large or spr
 
 ## What I took away
 
-Optimizing for energy rather than distance only changes the answer where the terrain makes it change. In those places, though, a distance-only planner is confidently wrong about cost and has no way to know it. The result that taught me the most was the Shanghai one, because a correlation of 0.02 looked like an answer about the world when it was really an answer about the dataset.
+Optimizing for energy rather than distance only changes the route where the terrain is steep enough to make it change. Where it does, a distance-only planner reports a cost that is wrong, and nothing in its output indicates that. The Shanghai check was the most useful step in the project: the low correlations described the dataset, not the physics, and taking them at face value would have left elevation out of the model entirely.

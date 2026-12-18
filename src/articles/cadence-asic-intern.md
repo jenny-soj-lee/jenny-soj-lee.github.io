@@ -18,6 +18,6 @@ Since 130nm was the only node we had been given, I looked for another one and fo
 
 ## What I took away
 
-Learning the tools mattered less than learning to read what they were telling me. Genus and Innovus will both produce a result from a bad setup without complaining, so the reports are the only place the problem shows up. Getting a good result meant tracing a timing violation or a congestion hotspot back to the constraint or the floorplan decision that caused it, which is a different skill than knowing which command to run. The tool does not tell you what is wrong, it tells you what happened, and the difference between those two things is most of the work.
+Most of the difficulty was in reading the reports rather than in running the tools. Genus and Innovus will both produce a result from a bad setup without complaining, so the reports are the only place a problem shows up. Getting a good result meant tracing a timing violation or a congestion hotspot back to the constraint or the floorplan decision that caused it, which is a different skill from knowing which command to run.
 
-The node change taught me something I did not expect from an internship project. I spent a while assuming the ceiling was mine, because the node was a given and my optimization was the variable. It was worth asking whether the thing I had been handed was actually fixed. Checking the premises of a problem is not the same as working around them, and in this case the premise was the part that could move.
+On the node change, I spent a while assuming the ceiling was mine, because the node was a given and my optimization was the variable. It was worth checking whether the constraint I had been handed was actually fixed.

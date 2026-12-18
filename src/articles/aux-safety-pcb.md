@@ -36,7 +36,7 @@ These are not the datasheet's recommended values, which are 33 µH at 12V and 10
 
 I did use the rest of the recommended values from that table: 2 × 22 µF output capacitance at 5V and 4 × 10 µF at 12V, 2 × 4.7 µF + 220 nF input capacitance, no feedforward capacitor, and the feedback dividers that set each rail, 100 k over 24.9 k for 5V and 100 k over 9.09 k for 12V. The same equation that forced me to recalculate the inductances is what justifies reusing these. V_IN appears only in the inductance expression. The feedback divider is set by the output voltage, and the capacitor values follow from ripple and load transient rather than from the input rail, so they carry over to a 48V design unchanged.
 
-I confirmed this rather than assuming it. The LTspice simulations used my calculated inductances together with the borrowed component values and reproduced the expected behavior, which validated both at once.
+The LTspice simulations used my calculated inductances together with the datasheet component values and reproduced the expected behavior, which validated both at once.
 
 For the status LEDs, the series resistor values came from the standard (V_S − V_F) / I_F.
 
@@ -54,8 +54,8 @@ I planned the bring-up so that each stage verifies the one beneath it, instead o
 
 As of the December 2025 revision, the buck converter circuitry has been verified in hardware, so the simulations held.
 
-I left for my co-op in January 2026, after the design was finished but before the rest of the bring-up was done, so another member of the team carried it out from here. Writing the plan as an ordered sequence mattered more because of that than it would have if I had been running it myself. Someone who did not make these component choices has to be able to work through the stages, and know at each one which rail or which part is being proven, without having to reconstruct my reasoning first.
+I left for my co-op in January 2026, after the design was finished but before the rest of the bring-up was done, so another member of the team carried it out from there. Writing the plan as an ordered sequence mattered more because of that. Someone who did not make these component choices needs to know at each stage which rail or which part is being proven, without reconstructing my reasoning first.
 
 ## Where it stands
 
-This is the project I have learned the most hardware on. The design is mine through the December 2025 revision and the power stage is verified. Handing off a board I had not seen come up in full was its own exercise, and it is the part of the project I would do differently, mostly by writing down more of why each part was chosen rather than only what was chosen.
+The design is mine through the December 2025 revision, and the power stage is verified. What I would do differently is document why each part was chosen rather than only what was chosen, since that is what the next person needs.

@@ -10,7 +10,7 @@ Pressing SW1 starts the game from the start page and restarts it from the game o
 
 I used the UART, switch, and accelerometer examples provided by the course staff as reference for interfacing with the board, and combined the three into one file.
 
-I made two edits to the provided UART code that mattered more than their size suggests. The example sent both accelerometer axes with a delay between packets, and I cut the delay and sent only the y value, since the hook moves along one axis and the unused half of each packet was latency between a tilt and the hook responding. The example also upper bounded the angle of rotation at 90 degrees, and I changed it to 120 degrees. The clamp had been truncating ordinary wrist movement, so the hook was hitting a limit before the player expected one, and raising it made the gameplay noticeably smoother.
+I made two edits to the provided UART code. The example sent both accelerometer axes with a delay between packets. I cut the delay and sent only the y value, since the hook moves along one axis and the unused half of each packet added latency between a tilt and the hook responding. The example also upper bounded the angle of rotation at 90 degrees, and I raised it to 120 degrees. The clamp was truncating ordinary wrist movement, so the hook hit a limit before the player expected one, and raising it made the gameplay noticeably smoother.
 
 ## Testing and debugging
 
@@ -22,7 +22,7 @@ With the hardware interface working, I moved on to the GUI. Before connecting th
 
 ## Two timer bugs
 
-The more interesting bug was that the timer ran twice as fast after moving from the start page to the main game page. The function that updates the timer was running twice, once when I prompted the switch from the start page to the game page and once when the game page initialized. Each scheduled call rescheduled itself, so two independent countdown loops were decrementing the same clock. It looked like a timing problem and was really a duplicate registration problem.
+The first bug was that the timer ran twice as fast after moving from the start page to the main game page. The function that updates the timer was running twice, once when I prompted the switch from the start page to the game page and once when the game page initialized. Each scheduled call rescheduled itself, so two independent countdown loops were decrementing the same clock. The symptom was a timing problem and the cause was a duplicate registration.
 
 The second bug was simpler. Pressing SW1 in the main game page reset the timer, because SW1 was bound to the start game event regardless of which page was open. I fixed this by firing the SW1 event only if the current page was the start or game over page.
 
@@ -30,6 +30,6 @@ Both bugs have the same root cause. The serial poll delivers button presses glob
 
 ## What I would change
 
-The hook tracks a single axis, which is why dropping the x value cost nothing, but it is also the main limitation of the game. Reading both axes would let the hook move freely instead of along a line, and the accelerometer is already reporting the data to do it.
+The hook tracks a single axis, which is why dropping the x value cost nothing, but it is also the main limitation of the game. Reading both axes would let the hook move freely instead of along a line, and the accelerometer already reports the data to do it.
 
-Debugging across the serial boundary also stayed harder than it needed to be. Logging what the board sent alongside what Python received would have found the double timer bug much sooner, since the symptom was in the GUI while I kept looking at the hardware.
+I would also log what the board sent alongside what Python received. Both timer bugs showed up in the GUI while I was looking at the hardware, and a side by side log would have found them faster.
