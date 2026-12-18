@@ -6,7 +6,7 @@ For ECE 4800 I built the final project's data pipeline, autograder infrastructur
 
 The assignment asks students to write a battery dispatch policy for a grid-scale storage asset trading in the CAISO day-ahead energy market. Each team implements one function, which is called once per trading day and returns 24 numbers, the MWh exchanged with the grid in each hour. The battery holds 5 MWh with a ±2.5 MWh hourly exchange limit, starts full, and carries stored energy across days. Daily revenue is the negative sum of price times power, and the score is the sum over a full year. There are two variants, a lossless model and a lossy one with 95% efficiency, each with its own complete autograder.
 
-Students are given the day-ahead net load forecast for today, plus seven days of history as matrices of forecast net load, realized net load, and realized prices. They are not given prices for the day they are scheduling. The project is therefore two problems. The first is to forecast prices from net load, and the second is to optimize dispatch against that forecast. The dispatch half is not difficult if the forecast prices are treated as correct, so most of the work is in not treating them as correct.
+Students are given the day-ahead net load forecast for today, plus seven days of history as matrices of forecast net load, realized net load, and realized prices. They are not given prices for the day they are scheduling, so the project is really two problems: forecast prices from net load, then optimize dispatch against that forecast. The dispatch half is not difficult if the forecast prices are treated as correct, so most of the work is in not treating them as correct.
 
 ## Information leakage
 
@@ -34,10 +34,10 @@ For ECE 2100 and ECE 4750, most of my work was office hours, helping students wi
 
 Most of office hours is reading an unfamiliar problem quickly. A student arrives with their own design, their own bug, and their own idea of what is going wrong, and I usually had a few minutes to understand all three before saying anything useful. I then had to give a debugging suggestion clearly enough and confidently enough that it was worth acting on, while still saying when I was not sure. Sending someone down the wrong path costs them more time than admitting uncertainty does.
 
-Office hours are also frequently tense. Students come in frustrated, often late at night, close to a deadline, and after they have already tried the obvious things. Staying calm and keeping the conversation on the problem itself is a large part of the job. I did not expect that going in.
+Office hours are also frequently tense, since students come in frustrated, often late at night, close to a deadline, and after they have already tried the obvious things. Staying calm and keeping the conversation on the problem itself is a large part of the job, and it is not something I expected going in.
 
 ## What I took away
 
-The infrastructure is around 3,800 lines and almost none of it is the battery model. The model is six lines. The rest is robustness against honest mistakes, control over what each message reveals, and making sure that no failure mode silently costs a student an attempt. I did not expect the ratio to be that lopsided.
+The infrastructure is around 3,800 lines and almost none of it is the battery model, which is six lines. The rest is robustness against honest mistakes, control over what each message reveals, and making sure that no failure mode silently costs a student an attempt, and I did not expect the ratio to be that lopsided.
 
 The platform's data model drove more of the design than the pedagogy did. The protocol where a score of 0 means never graded, the free point that makes that marker unambiguous, and the refusal to grade a non-group submission all follow from one fact, which is that Gradescope gives you a score for a past attempt and nothing else. Next time I would check what a platform can report before designing anything that depends on it.

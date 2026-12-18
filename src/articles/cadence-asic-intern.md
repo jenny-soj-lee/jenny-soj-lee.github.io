@@ -12,7 +12,7 @@ The first design was a kitchen sous-vide controller, synthesized and implemented
 
 ## Changing the node for the HiFi3 audio engine
 
-The second design was the Tensilica HiFi3 Audio Engine, which I also started on SkyWater 130nm. I kept optimizing for PPA and kept getting smaller and smaller returns, and eventually it became clear that what I was hitting was not a problem with the design or with my constraints. It was the node. At 130nm the standard cells are large, the parasitic capacitances are high, and the transistors switch slowly, so past a certain point the area, power, and timing numbers are set by the technology rather than by anything I could do in Genus or Innovus.
+The second design was the Tensilica HiFi3 Audio Engine, which I also started on SkyWater 130nm. I kept optimizing for PPA and kept getting smaller and smaller returns, and eventually it became clear that what I was hitting was not a problem with the design or with my constraints, but the node itself. At 130nm the standard cells are large, the parasitic capacitances are high, and the transistors switch slowly, so past a certain point the area, power, and timing numbers are set by the technology rather than by anything I could do in Genus or Innovus.
 
 Since 130nm was the only node we had been given, I looked for another one and found GPDK 45nm in a training course demo. I imported it and brought the HiFi3 design up on it. I was the only intern in the group who did this, and the design produced the best PPA results of the group.
 

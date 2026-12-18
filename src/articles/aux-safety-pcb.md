@@ -18,9 +18,9 @@ The tradeoff is that the RP2040 has a working voltage of 3V3 where the ATmega256
 
 Since the May 2025 design, the board has been powered directly from a 48V input. Two buck converter systems step that down to 5V and 12V, and an LDO steps the 5V rail down to 3V3 for the microcontroller. The 12V rail runs the brake lights, headlights, and running lights. The 5V rail runs the indicator lights and the windshield wiper.
 
-The buck converter IC is the LMR36520ADDAR. Its input voltage range is 4.2V to 65V, which covers the 48V input with margin on both sides, its output range is 1V to 95% of V_IN, and it is rated at 90% efficiency at 24 VIN, 5 VOUT, 1A at 400kHz.
+The buck converter IC is the LMR36520ADDAR, which has an input voltage range of 4.2V to 65V that covers the 48V input with margin on both sides, an output range of 1V to 95% of V_IN, and a rated 90% efficiency at 24 VIN, 5 VOUT, 1A at 400kHz.
 
-The LDO is the LD1117ADT33TR. I chose it because it is the same part already used to step the USB connector's 5V down to 3V3, so reusing it meant one fewer unique component to source. It has a low dropout voltage of 1.15V typical at IOUT = 1A and 25 °C, a fixed 3.3V output, and a quiescent current of 5mA typical.
+The LDO is the LD1117ADT33TR, which I chose because it is the same part already used to step the USB connector's 5V down to 3V3, so reusing it meant one fewer unique component to source. It has a low dropout voltage of 1.15V typical at IOUT = 1A and 25 °C, a fixed 3.3V output, and a quiescent current of 5mA typical.
 
 The design also uses three ISO7741BDWR digital isolators to implement the SPI bus. They draw 1.5mA per channel at 1Mbps, have a propagation delay of 10.7ns typical on 5V supplies, and have a supply range of 2.25V to 5.5V, which covers every rail on the board.
 
@@ -34,7 +34,7 @@ With a 48V input, f_SW of 400kHz, K of 0.4, and I_OUT,max of 2A, this gives 28.1
 
 These are not the datasheet's recommended values, which are 33 µH at 12V and 10 µH at 5V. My results are lower than the datasheet on one rail and higher on the other, which is the input voltage showing up. TI calculated the recommended values assuming a 24V input, and the board runs on 48V, so using the table directly would have been wrong on both rails.
 
-I did use the rest of the recommended values from that table: 2 × 22 µF output capacitance at 5V and 4 × 10 µF at 12V, 2 × 4.7 µF + 220 nF input capacitance, no feedforward capacitor, and the feedback dividers that set each rail, 100 k over 24.9 k for 5V and 100 k over 9.09 k for 12V. The same equation that forced me to recalculate the inductances is what justifies reusing these. V_IN appears only in the inductance expression. The feedback divider is set by the output voltage, and the capacitor values follow from ripple and load transient rather than from the input rail, so they carry over to a 48V design unchanged.
+I did use the rest of the recommended values from that table: 2 × 22 µF output capacitance at 5V and 4 × 10 µF at 12V, 2 × 4.7 µF + 220 nF input capacitance, no feedforward capacitor, and the feedback dividers that set each rail, 100 k over 24.9 k for 5V and 100 k over 9.09 k for 12V. The same equation that forced me to recalculate the inductances is what justifies reusing these, since V_IN appears only in the inductance expression. The feedback divider is set by the output voltage, and the capacitor values follow from ripple and load transient rather than from the input rail, so they carry over to a 48V design unchanged.
 
 The LTspice simulations used my calculated inductances together with the datasheet component values and reproduced the expected behavior, which validated both at once.
 

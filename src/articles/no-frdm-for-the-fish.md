@@ -24,9 +24,9 @@ With the hardware interface working, I moved on to the GUI. Before connecting th
 
 The first bug was that the timer ran twice as fast after moving from the start page to the main game page. The function that updates the timer was running twice, once when I prompted the switch from the start page to the game page and once when the game page initialized. Each scheduled call rescheduled itself, so two independent countdown loops were decrementing the same clock. The symptom was a timing problem and the cause was a duplicate registration.
 
-The second bug was simpler. Pressing SW1 in the main game page reset the timer, because SW1 was bound to the start game event regardless of which page was open. I fixed this by firing the SW1 event only if the current page was the start or game over page.
+The second bug was simpler: pressing SW1 in the main game page reset the timer, because SW1 was bound to the start game event regardless of which page was open. I fixed this by firing the SW1 event only if the current page was the start or game over page.
 
-Both bugs have the same root cause. The serial poll delivers button presses globally, with no notion of which screen is listening, so the fix in each case was to make a handler check its context before acting.
+Both bugs have the same root cause: the serial poll delivers button presses globally, with no notion of which screen is listening, so the fix in each case was to make a handler check its context before acting.
 
 ## What I would change
 
