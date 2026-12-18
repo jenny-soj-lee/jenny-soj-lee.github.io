@@ -1,109 +1,59 @@
-Cornell Electric Vehicles races in the Shell Eco Marathon, where a car does not pass
-inspection on efficiency alone — it has to be road-legal. Article 50 of the rulebook spells
-out what that means for lighting: front headlights, front and rear turn indicators, red
-rear brake lights, red rear running lights, and a hazard function, with every element
-bright enough to be clearly distinguishable in both daylight and darkness.
+The auxiliary board is the PCB that runs the external lighting system and the windshield wiper on Cornell Electric Vehicles' car for the Shell Eco Marathon!
 
-The auxiliary board is the PCB that drives all of it, plus the windshield wiper. Hazards run
-off the same indicator channels in firmware rather than as a separate circuit, which is
-allowed — the rule asks for the function, not for dedicated hardware. Everything the safety
-requirements ask the car to do, this one board has to have the electrical capability to
-control.
+## Requirements
 
-I inherited the project rather than started it, which meant the first real work was reading
-backwards — through previous revisions, including the 2024 Safety Board — to understand why
-each decision had been made before I changed any of them.
+Article 50 of the competition rulebook requires a functional external lighting system: front headlights, front and rear turn indicators, red rear brake lights, red rear running lights, and a hazard function. Every element has to be clearly visible in both daylight and nighttime conditions. The board has to have the electrical capability to control all of these, plus the wiper. The hazard function is programmed off the indicator channels rather than built as a separate circuit, since the rule asks for the function and not for dedicated hardware.
+
+This project existed before I joined the team, so the background research was mostly reading previous revisions, including the 2024 Safety Board, to understand what had already been decided and why.
 
 ## Moving off the ATmega2560
 
-Every earlier version of the board ran on an ATmega2560, the Arduino Mega part. It kept
-running into flash problems, and in the December 2025 revision I moved the design to the
-RP2040 instead.
+Every earlier version of the board used the ATmega2560 (Arduino Mega). The team kept running into issues with its flash capability, so in the December 2025 revision I changed the design to use the RP2040 (Raspberry Pi Pico).
 
-The case for the swap was not only that the old part was giving trouble. The RP2040
-supports up to 16 MB of off-chip flash over a dedicated QSPI bus, which is what addresses
-the original complaint directly. It exposes 30 GPIO pins, four of which can serve as analog
-inputs — comfortably more than the lighting and wiper channels need. And unlike the
-ATmega2560, it does not need a separate USB chip; it connects to a USB connector directly,
-which removes a part from the board. I also had the benefit of the CEV Pico already in
-hand, so I could verify the microcontroller's behavior on known-good hardware before
-committing the auxiliary board to it.
+The RP2040 supports up to 16 MB of off-chip flash over a dedicated QSPI bus, which addresses the original problem directly. It has 30 GPIO pins, four of which can be used as analog inputs, which is more than the lighting and wiper channels need. Unlike the ATmega2560, it does not need a separate USB chip and can be connected to a USB connector directly, which removes a part from the board. I also verified the microcontroller's functionality on the CEV Pico before committing the auxiliary board to it.
 
-The swap was not free. The RP2040 works at 3V3 where the 2560 ran at 5V, so the design
-needed an LDO added just to power the microcontroller.
+The tradeoff is that the RP2040 has a working voltage of 3V3 where the ATmega2560 ran at 5V, so the design needed an LDO added to power the microcontroller.
 
-## Getting from 48 V to three rails
+## Power rails
 
-Since the May 2025 design the board has been fed directly from a 48 V input, which has to
-become three usable rails. Two buck converter systems step 48 V down to 5 V and 12 V, and an
-LDO steps the 5 V rail down again to 3V3 for the microcontroller. The 12 V rail runs the
-brake lights, headlights, and running lights; the 5 V rail runs the indicator lights and the
-windshield wiper.
+Since the May 2025 design, the board has been powered directly from a 48V input. Two buck converter systems step that down to 5V and 12V, and an LDO steps the 5V rail down to 3V3 for the microcontroller. The 12V rail runs the brake lights, headlights, and running lights. The 5V rail runs the indicator lights and the windshield wiper.
 
-For the buck converters I chose the LMR36520ADDAR. Its 4.2 V–65 V input range covers the
-48 V input with margin on both sides, its output range runs from 1 V up to 95% of V_IN, and
-it is rated at roughly 90% efficiency at 24 V in, 5 V out, 1 A at 400 kHz — efficiency being
-the one thing an Eco Marathon car is never allowed to be careless about.
+The buck converter IC is the LMR36520ADDAR. Its input voltage range is 4.2V to 65V, which covers the 48V input with margin on both sides, its output range is 1V to 95% of V_IN, and it is rated at 90% efficiency at 24 VIN, 5 VOUT, 1A at 400kHz.
 
-The LDO is the LD1117ADT33TR, and I picked it partly because it was already on the board:
-the same part steps the USB connector's 5 V down to 3V3. Reusing it meant one fewer unique
-component to source and stock. It drops 1.15 V typical at 1 A and 25 °C, offers a fixed 3.3 V
-output, and draws 5 mA typical quiescent.
+The LDO is the LD1117ADT33TR. I chose it because it is the same part already used to step the USB connector's 5V down to 3V3, so reusing it meant one fewer unique component to source. It has a low dropout voltage of 1.15V typical at IOUT = 1A and 25 °C, a fixed 3.3V output, and a quiescent current of 5mA typical.
 
-The design also carries three ISO7741BDWR digital isolators to implement the SPI bus, at
-1.5 mA per channel at 1 Mbps, 10.7 ns typical propagation delay on 5 V supplies, and a
-2.25 V–5.5 V supply range that spans every rail on the board.
+The design also uses three ISO7741BDWR digital isolators to implement the SPI bus. They draw 1.5mA per channel at 1Mbps, have a propagation delay of 10.7ns typical on 5V supplies, and have a supply range of 2.25V to 5.5V, which covers every rail on the board.
 
-## Calculating the switching inductance
+## Hand calculations
 
-The only values I had to derive by hand were the inductances for the buck converter
-switching, using the equation from the LMR36520 datasheet:
+The only values I calculated by hand were the inductances for the buck converter switching, using the equation from the LMR36520 datasheet:
 
 > L = (V_IN − V_OUT) / (f_SW · K · I_OUT,max) · (V_OUT / V_IN)
 
-At a 48 V input, 400 kHz switching, a ripple factor K of 0.4 and 2 A maximum output
-current, that gives 28.125 µH for the 12 V rail — rounded to a standard 27 µH — and
-13.997 µH for the 5 V rail.
+With a 48V input, f_SW of 400kHz, K of 0.4, and I_OUT,max of 2A, this gives 28.125 µH for the 12V rail, which I rounded to a standard value of 27 µH, and 13.997 µH for the 5V rail.
 
-Those are not the datasheet's numbers. TI's recommended values table lists 33 µH at 12 V and
-10 µH at 5 V, and the interesting part is that my results do not miss in a consistent
-direction: lower than the datasheet on one rail, higher on the other. That is the input
-voltage showing up. TI tabulated for a 24 V input and the board runs on 48 V, so taking the
-table at face value would have been wrong on both rails.
+These are not the datasheet's recommended values, which are 33 µH at 12V and 10 µH at 5V. My results are lower than the datasheet on one rail and higher on the other, which is the input voltage showing up. TI calculated the recommended values assuming a 24V input, and the board runs on 48V, so using the table directly would have been wrong on both rails.
 
-Every other value I did take from that table — 2 × 22 µF output capacitance at 5 V and
-4 × 10 µF at 12 V, 2 × 4.7 µF + 220 nF input capacitance, no feedforward capacitor, and the
-feedback dividers that actually set each rail, 100 k over 24.9 k for 5 V and 100 k over
-9.09 k for 12 V. Reusing them is justified by the same equation that forced me to
-recalculate the inductors: V_IN appears only in the inductance expression. The feedback
-divider is fixed by the output voltage, and the capacitor selections follow from ripple and
-load transient rather than the input rail, so all of it carries over to 48 V unchanged.
+I did use the rest of the recommended values from that table: 2 × 22 µF output capacitance at 5V and 4 × 10 µF at 12V, 2 × 4.7 µF + 220 nF input capacitance, no feedforward capacitor, and the feedback dividers that set each rail, 100 k over 24.9 k for 5V and 100 k over 9.09 k for 12V. The same equation that forced me to recalculate the inductances is what justifies reusing these. V_IN appears only in the inductance expression. The feedback divider is set by the output voltage, and the capacitor values follow from ripple and load transient rather than from the input rail, so they carry over to a 48V design unchanged.
 
-I designed the board on that reasoning and then confirmed it rather than trusting it:
-LTspice simulations built on my calculated inductances and the borrowed component values
-reproduced the expected behavior, validating both at once.
+I confirmed this rather than assuming it. The LTspice simulations used my calculated inductances together with the borrowed component values and reproduced the expected behavior, which validated both at once.
 
-The status LED series resistors came from the standard (V_S − V_F) / I_F.
+For the status LEDs, the series resistor values came from the standard (V_S − V_F) / I_F.
 
-## Bringing the board up
+## Testing plan
 
-Rather than populate the whole board and debug a black box, I planned the bring-up so each
-stage proves the one beneath it:
+I planned the bring-up so that each stage verifies the one beneath it, instead of populating the whole board and debugging all of it at once:
 
-- Solder the buck converter circuitry first and verify 5 V and 12 V at the outputs
-- Add the LDO and verify 3V3
-- Populate the remaining components
-- Blink the on-board LED with minimal firmware, to confirm the microcontroller is alive
-- Test against the real LED strip lights the car uses for its external lighting
-- Test against the wiper servo
+- Solder the buck converter circuitry and verify 5V and 12V output
+- Solder the LDO and verify 3V3 output
+- Solder the rest of the components
+- Test blinking on the on-board LED with basic firmware
+- Verify functionality with the actual LED strip lights used on the car
+- Verify functionality with the wiper servo
 - Celebrate
 
-As of the December 2025 revision the buck converter circuitry is verified in hardware — the
-simulations held. The rest of the bring-up is ahead of me.
+As of the December 2025 revision, the buck converter circuitry has been verified in hardware, so the simulations held. The rest of the bring-up is still ahead of me.
 
 ## Where it stands
 
-This has been the project I have learned the most hardware on, and most of the time it has
-genuinely been fun. The honest status is that the power stage works and the rest is still
-to be proven. I am hoping it comes up clean, and I will find out what the next revision
-needs from whatever breaks.
+This is the project I have learned the most hardware on. The power stage works and the rest is still to be proven. I am hoping it comes up clean, and whatever breaks will tell me what the next revision needs.
